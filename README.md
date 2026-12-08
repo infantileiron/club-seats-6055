@@ -32,3 +32,15 @@ python3 -m unittest
 设置三个不同的 CATALOG_*_TOKEN 后运行 `python3 -m app serve --seed`。使用 Docker 时，也可运行 `docker compose up --build`。默认绑定同机的 8000 端口。
 
 可用接口见 [HTTP 字段](docs/http.md)，上线与回滚规则见 [变更发布](docs/releases.md)。
+
+## 候补排序交班单复核
+
+回退候补排序前，先在现有版本运行结果里回读成效。分析器只读源库、原子落盘报告，
+按两版共同候补对象修正辛普森悖论，并覆盖新回执去重、失败保留旧交班单与 6 万曝光
+内存/耗时基准。方法与操作步骤见 [交班单复核](docs/handoff_review.md)。
+
+```sh
+python3 -m tools.scenario --db data/fixtures/scenario.sqlite3
+python3 -m tools.analyze --db data/fixtures/scenario.sqlite3 --report data/reports/handoff_review.json
+python3 -m tools.benchmark
+```
